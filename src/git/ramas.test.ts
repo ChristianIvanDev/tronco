@@ -145,3 +145,19 @@ describe('diff y restore', () => {
     expect(correr(s, 'git status')).toMatch(/limpio/);
   });
 });
+
+describe('detalles', () => {
+  it('a mitad de una fusión, status no dice que el árbol está limpio', () => {
+    const s = base();
+    correr(s, 'git switch -c a', 'echo uno > receta.txt', 'git add .', 'git commit -m "a"', 'git switch main', 'echo dos > receta.txt', 'git add .', 'git commit -m "b"', 'git merge a');
+    expect(correr(s, 'git status')).not.toMatch(/limpio/);
+  });
+
+  it('git commit -am prepara lo que Git ya conoce, pero no los archivos nuevos', () => {
+    const s = base();
+    correr(s, 'echo pan >> receta.txt', 'echo x > nuevo.txt');
+    expect(correr(s, 'git commit -am "Con pan"')).toMatch(/\[main [0-9a-f]{7}\] Con pan/);
+    expect(s.repo!.commitActual()!.arbol.get('receta.txt')).toMatch(/pan/);
+    expect(s.repo!.commitActual()!.arbol.has('nuevo.txt')).toBe(false);
+  });
+});

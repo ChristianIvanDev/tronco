@@ -138,3 +138,387 @@ select {
   }
 }
 
+
+:root {
+  --carril-0: #7c3aed;
+  --carril-1: #0e9f6e;
+  --carril-2: #e8590c;
+  --carril-3: #2b7bd6;
+  /* La terminal es oscura en los dos temas, como una terminal de verdad. */
+  --term-bg: #15131c;
+  --term-ink: #e6e3ee;
+  --term-tenue: #8c879a;
+  --term-verde: #5fd68a;
+  --term-rojo: #ff7b7b;
+  --term-amarillo: #f5c451;
+  --term-azul: #7fb3ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --carril-0: #a78bfa;
+    --carril-1: #34d399;
+    --carril-2: #fb923c;
+    --carril-3: #60a5fa;
+    --term-bg: #0d0c12;
+  }
+}
+
+.espacio {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: 20px;
+  align-items: start;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+/* ---- Terminal ---- */
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--term-bg);
+  color: var(--term-ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: text;
+}
+
+.terminal-barra {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.terminal-barra span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.terminal-barra em {
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--term-tenue);
+  font-family: var(--mono);
+}
+
+.terminal-cuerpo {
+  height: min(62vh, 560px);
+  overflow-y: auto;
+  padding: 12px 16px 16px;
+  font: 13.5px/1.55 var(--mono);
+}
+
+.salida {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+.tono-error,
+.tono-rojo {
+  color: var(--term-rojo);
+}
+
+.tono-exito,
+.tono-verde {
+  color: var(--term-verde);
+}
+
+.tono-aviso,
+.tono-amarillo {
+  color: var(--term-amarillo);
+}
+
+.tono-azul {
+  color: var(--term-azul);
+}
+
+.tono-tenue {
+  color: var(--term-tenue);
+}
+
+.linea-entrada {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bloque + .bloque,
+.bloque + .linea-entrada {
+  margin-top: 8px;
+}
+
+.prompt {
+  color: var(--term-azul);
+  flex-shrink: 0;
+  margin-right: 0.6ch;
+}
+
+.linea-entrada input {
+  flex: 1;
+  min-width: 4ch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--term-ink);
+  font: inherit;
+  caret-color: var(--term-verde);
+}
+
+.terminal-ayuda {
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+  font-size: 12px;
+  color: var(--term-tenue);
+}
+
+/* ---- Paneles ---- */
+
+.paneles {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vacio {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grafo {
+  display: flex;
+  gap: 8px;
+  max-height: 340px;
+  overflow: auto;
+}
+
+.grafo-svg {
+  flex-shrink: 0;
+}
+
+.grafo-lista {
+  list-style: none;
+  margin: 0;
+  padding: 1px 0 0;
+  min-width: 0;
+}
+
+.grafo-lista li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.grafo-id {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.grafo-mensaje {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip {
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.chip-head {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.archivos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.archivo {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+}
+
+.archivo:hover,
+.archivo.abierto {
+  border-color: var(--line-strong);
+}
+
+.archivo-nombre {
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.estado {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.estado-limpio {
+  color: var(--muted);
+}
+
+.estado-preparado {
+  color: var(--good);
+  background: var(--good-soft);
+}
+
+.estado-modificado,
+.estado-parcial {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.estado-nuevo {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.estado-conflicto {
+  color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.editor {
+  margin-top: 10px;
+}
+
+.editor textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 12.5px/1.5 var(--mono);
+  resize: vertical;
+}
+
+.editor-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primario {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.contenido {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font: 12.5px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow: auto;
+}
+
+@media (max-width: 900px) {
+  .espacio {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .terminal-cuerpo {
+    height: 52vh;
+  }
+}

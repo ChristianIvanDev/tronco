@@ -50,7 +50,7 @@ export class SesionGit extends Sesion {
     return [
       r(''),
       r('Comandos de Git:', 'amarillo'),
-      r('  git init · git status · git add <archivo> · git commit -m "mensaje"'),
+      r('  git init · git status · git add <archivo> · git commit [-a] -m "mensaje"'),
       r('  git log [--oneline] · git diff [--staged] · git restore [--staged] <archivo>'),
       r('  git branch [nombre] · git switch [-c] <rama> · git checkout [-b] <rama>'),
       r('  git merge <rama>'),
@@ -280,7 +280,7 @@ export class SesionGit extends Sesion {
       return [
         ...[...conflictos].map((f) => r(`CONFLICTO (contenido): conflicto de fusión en ${f}`, 'error')),
         r('Fusión automática falló; arregla los conflictos y luego haz commit del resultado.', 'aviso'),
-        r('Abre el archivo, deja lo que quieras entre las marcas <<<<<<< ======= >>>>>>>, bórralas y usa git add.', 'tenue'),
+        r('Edita el archivo (en el panel Archivos o con echo): deja lo que quieras conservar, borra las marcas <<<<<<< ======= >>>>>>> y usa git add.', 'tenue'),
       ];
     }
     const commit = repo.confirmar(`Merge branch '${nombre}'`, [suyoId]);
@@ -355,7 +355,7 @@ export class SesionGit extends Sesion {
       salida.push(r(''), r('Archivos sin seguimiento:'), r('  (usa "git add <archivo>..." para incluirlo en el commit)', 'tenue'));
       for (const f of c.sinSeguimiento) salida.push(r(`\t${f}`, 'rojo'));
     }
-    if (!c.preparados.length && !c.sinPreparar.length && !c.sinSeguimiento.length) {
+    if (!repo.fusion && !c.preparados.length && !c.sinPreparar.length && !c.sinSeguimiento.length) {
       salida.push(r(''), r(repo.commitActual() ? 'nada para hacer commit, el árbol de trabajo está limpio' : 'nada para hacer commit (crea un archivo y usa "git add" para rastrearlo)'));
     }
     return salida;
@@ -379,8 +379,18 @@ export class SesionGit extends Sesion {
   }
 
   private commit(repo: Repo, args: string[]): Renglon[] {
-    const i = args.indexOf('-m');
+    // -a prepara antes los archivos que Git ya conoce (no los nuevos); -am es la forma corta de -a -m.
+    const todos = args.includes('-a') || args.includes('-am');
+    const i = args.findIndex((a) => a === '-m' || a === '-am');
     if (i === -1 || args[i + 1] === undefined) return [r('Aquí los commits llevan su mensaje en la misma línea: git commit -m "qué cambiaste"', 'aviso')];
+    if (todos) {
+      for (const f of [...repo.indice.keys()]) {
+        const v = this.archivos.get(f);
+        if (v === undefined) repo.indice.delete(f);
+        else repo.indice.set(f, v);
+        repo.fusion?.conflictos.delete(f);
+      }
+    }
     const mensaje = args[i + 1].trim();
     if (!mensaje) return [r('Abortando commit debido a que el mensaje está vacío.', 'error')];
     if (repo.fusion) {
