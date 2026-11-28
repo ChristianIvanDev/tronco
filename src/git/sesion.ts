@@ -35,10 +35,13 @@ export const AYUDA: Renglon[] = [
  */
 export class Sesion {
   readonly archivos = new Map<string, string>();
+  /** Las líneas que se han ejecutado, en orden (las lecciones lo usan para sus objetivos). */
+  readonly historial: string[] = [];
   /** Comandos que otros módulos agregan (por ejemplo, git). */
   protected readonly extra = new Map<string, (args: string[]) => Renglon[]>();
 
   ejecutar(texto: string): Resultado {
+    if (texto.trim()) this.historial.push(texto.trim());
     let linea;
     try {
       linea = analizar(texto);
