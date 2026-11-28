@@ -455,6 +455,11 @@ code {
   overflow-wrap: anywhere;
 }
 
+.linea-pasada {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .bloque + .bloque,
 .bloque + .linea-entrada {
   margin-top: 8px;
@@ -730,5 +735,10 @@ code {
 
   .terminal-cuerpo {
     height: 46vh;
+    font-size: 13px;
+  }
+
+  .prompt-largo {
+    display: none;
   }
 }

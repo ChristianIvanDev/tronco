@@ -27,6 +27,18 @@ function prompt(s: SesionGit): string {
   return `estudiante@tronco ~/proyecto${rama ? ` (${rama})` : ''} $`;
 }
 
+const FIJO = 'estudiante@tronco ~/proyecto';
+
+/** En pantallas chicas se oculta la parte fija del prompt y queda solo la rama. */
+function Prompt({ texto }: { texto: string }) {
+  return (
+    <>
+      <span className="prompt-largo">{FIJO} </span>
+      {texto.slice(FIJO.length).trimStart()}
+    </>
+  );
+}
+
 export function Terminal({ sesion, onComando, bienvenida }: Props) {
   const [entradas, setEntradas] = useState<Entrada[]>(() => [{ id: siguiente++, salida: bienvenida }]);
   const [linea, setLinea] = useState('');
@@ -83,8 +95,11 @@ export function Terminal({ sesion, onComando, bienvenida }: Props) {
         {entradas.map((e) => (
           <div key={e.id} className="bloque">
             {e.comando !== undefined && (
-              <div className="linea-entrada">
-                <span className="prompt">{e.prompt}</span> {e.comando}
+              <div className="linea-pasada">
+                <span className="prompt">
+                  <Prompt texto={e.prompt!} />
+                </span>{' '}
+                {e.comando}
               </div>
             )}
             {e.salida.map((s, k) => (
@@ -96,7 +111,7 @@ export function Terminal({ sesion, onComando, bienvenida }: Props) {
         ))}
         <div className="linea-entrada" ref={final}>
           <label htmlFor="comando" className="prompt">
-            {prompt(sesion)}
+            <Prompt texto={prompt(sesion)} />
           </label>{' '}
           <input
             id="comando"
