@@ -41,7 +41,27 @@ export class Repo {
   readonly ramas = new Map<string, string>();
   head: Head = { rama: 'main' };
   indice: Arbol = new Map();
+  /** Una fusión con conflictos a medio resolver. */
+  fusion: { rama: string; suyo: string; conflictos: Set<string>; antes: { head: Head; indice: Arbol; trabajo: Arbol } } | null = null;
   private orden = 0;
+
+  /** Busca un commit por su identificador completo o por un prefijo de al menos 4 caracteres. */
+  buscarCommit(prefijo: string): Commit | null {
+    if (prefijo.length < 4) return null;
+    const encontrados = [...this.commits.values()].filter((c) => c.id.startsWith(prefijo));
+    return encontrados.length === 1 ? encontrados[0] : null;
+  }
+
+  /** ¿Es a ancestro de b (o el mismo)? */
+  esAncestro(a: string, b: string): boolean {
+    return this.historia(b).some((c) => c.id === a);
+  }
+
+  /** El ancestro común más reciente de dos commits: la base para combinarlos. */
+  baseComun(a: string, b: string): Commit | null {
+    const deA = new Set(this.historia(a).map((c) => c.id));
+    return this.historia(b).find((c) => deA.has(c.id)) ?? null;
+  }
 
   /** El commit al que apunta HEAD, o null si la rama todavía no tiene commits. */
   commitActual(): Commit | null {
