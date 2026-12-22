@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Tronco
 
 **Curso interactivo de Git en español.** Una terminal simulada en el navegador, siete lecciones con objetivos que se comprueban solos y un grafo de commits que se dibuja mientras escribes. No hay nada que instalar y nada sale de tu navegador.
