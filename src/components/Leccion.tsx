@@ -41,7 +41,7 @@ export function Leccion({ leccion, sesion, completadas, onIr, onReiniciar }: Pro
             </option>
           ))}
         </select>
-        <span className="progreso" aria-label={`${completadas.size} de ${LECCIONES.length} lecciones completadas`}>
+        <span className="progreso" role="img" aria-label={`${completadas.size} de ${LECCIONES.length} lecciones completadas`}>
           {LECCIONES.map((l) => (
             <span key={l.id} className={`punto ${completadas.has(l.id) ? 'hecho' : ''} ${l.id === leccion.id ? 'actual' : ''}`} />
           ))}
